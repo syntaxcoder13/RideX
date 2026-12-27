@@ -574,6 +574,45 @@ img {
   gap: 0.65rem;
 }
 
+.rx-audio-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin-left: 0.75rem;
+  padding-left: 0.85rem;
+  border-left: 1px solid rgba(245, 245, 245, 0.16);
+  color: rgba(255, 196, 0, 0.9);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+}
+
+.rx-audio-hint-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--rx-yellow);
+  animation: rxPulseDot 1.3s ease-in-out infinite;
+}
+
+@keyframes rxPulseDot {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@media (max-width: 640px) {
+  .rx-audio-hint {
+    margin-left: 0.25rem;
+    padding-left: 0.55rem;
+    font-size: 0.62rem;
+  }
+}
+
 .rx-scroll-mouse {
   width: 18px;
   height: 28px;

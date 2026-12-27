@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { RideXNavbar } from './RideXNavbar.jsx';
 import { HeroContent } from './HeroContent.jsx';
@@ -6,6 +6,7 @@ import { BusVisual } from './BusVisual.jsx';
 import { FogFireTransition } from './FogFireTransition.jsx';
 import { RideXWelcome } from '../welcome/RideXWelcome.jsx';
 import { setupBusScrollAnimation } from './BusScrollAnimation.js';
+import { BusAudioEngine } from '../../utils/busAudio.js';
 
 /**
  * RideX Cinematic Scroll-Driven Hero + Seamless Welcome Slide:
@@ -45,6 +46,76 @@ export function RideXHero({
   const welcomeCurvesRef = useRef([]);
   const welcomeHeadingRef = useRef(null);
   const welcomeRightColRef = useRef(null);
+  const audioRef = useRef(null);
+  const [needsGesture, setNeedsGesture] = useState(false);
+
+  // Bus audio is always ON by default (no mute toggle).
+  // Browsers suspend Web Audio until the first real user gesture (click/tap/key).
+  // We show a subtle non-blocking prompt only while suspended, and auto-unlock
+  // the instant the user clicks/taps/presses any key anywhere on the page.
+  useEffect(() => {
+    const engine = new BusAudioEngine();
+    audioRef.current = engine;
+
+    const isInHero = () => {
+      const outerRect = outerRef.current?.getBoundingClientRect();
+      return Boolean(outerRect && outerRect.bottom > 80);
+    };
+
+    engine.enable().then((running) => {
+      setNeedsGesture(!running);
+    });
+
+    const unlockEvents = ['pointerdown', 'mousedown', 'touchstart', 'click', 'keydown'];
+    const handleUnlock = () => {
+      engine.unlock(isInHero());
+      // Check state immediately and once more after browser microtask settles
+      setTimeout(() => {
+        if (engine.isRunning()) {
+          setNeedsGesture(false);
+          unlockEvents.forEach((evt) =>
+            window.removeEventListener(evt, handleUnlock)
+          );
+        }
+      }, 40);
+    };
+    unlockEvents.forEach((evt) =>
+      window.addEventListener(evt, handleUnlock, { passive: true })
+    );
+
+    let rafId = null;
+    const getTranslateX = (el) => {
+      if (!el) return 0;
+      const t = window.getComputedStyle(el).transform;
+      if (!t || t === 'none') return 0;
+      const m = t.match(/matrix\(([^)]+)\)/);
+      if (m) return parseFloat(m[1].split(',')[4]) || 0;
+      const m3 = t.match(/matrix3d\(([^)]+)\)/);
+      if (m3) return parseFloat(m3[1].split(',')[12]) || 0;
+      return 0;
+    };
+
+    const tick = () => {
+      rafId = requestAnimationFrame(tick);
+      if (engine.isRunning()) {
+        setNeedsGesture((prev) => (prev ? false : prev));
+      }
+      const busX =
+        getTranslateX(busIntroRef.current) + getTranslateX(busScrollRef.current);
+      const progress = smokeStateRef.current?.progress ?? 0;
+      engine.update(busX, progress, isInHero());
+    };
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      unlockEvents.forEach((evt) =>
+        window.removeEventListener(evt, handleUnlock)
+      );
+      engine.destroy();
+      audioRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     const introCtx = gsap.context(() => {
@@ -144,6 +215,12 @@ export function RideXHero({
           <div className="rx-scroll-hint">
             <span className="rx-scroll-mouse" />
             <span>Scroll to drive</span>
+            {needsGesture && (
+              <span className="rx-audio-hint">
+                <span className="rx-audio-hint-dot" />
+                Click once for coach sound
+              </span>
+            )}
           </div>
 
           <div className="rx-progress-track">
