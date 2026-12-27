@@ -1,0 +1,793 @@
+/* ==========================================================================
+   RideX — Cinematic Scroll-Driven Hero Section
+   Colors matched directly to the RideX visual direction:
+     Background: #050608 | Yellow: #FFC400 | White: #F5F5F5
+     Secondary:  #A5A5A5 | Dark Surface: #111319
+   ========================================================================== */
+
+:root {
+  --rx-bg: #050608;
+  --rx-surface: #111319;
+  --rx-surface-soft: #141720;
+  --rx-yellow: #ffc400;
+  --rx-yellow-hover: #ffd133;
+  --rx-white: #f5f5f5;
+  --rx-muted: #a5a5a5;
+  --rx-border: rgba(245, 245, 245, 0.08);
+  --rx-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--rx-bg);
+  color: var(--rx-white);
+  font-family: var(--rx-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  background-color: var(--rx-bg);
+  color: var(--rx-white);
+  font-family: var(--rx-font);
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* --------------------------------------------------------------------------
+   NAVBAR (Premium Floating Pill Rail + Dual-Pill Arrow-Swap CTA)
+   -------------------------------------------------------------------------- */
+.rx-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: 84px;
+  padding: 0 clamp(1.25rem, 5vw, 4.5rem);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  background: transparent;
+  pointer-events: none;
+  transition: height 0.3s ease;
+}
+
+.rx-nav.is-scrolled {
+  height: 76px;
+}
+
+.rx-logo {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex-shrink: 0;
+  pointer-events: auto;
+}
+
+.rx-logo svg {
+  width: 112px;
+  height: auto;
+  display: block;
+}
+
+.rx-logo-ride {
+  transition: fill 0.28s ease;
+}
+
+/* Centered frosted capsule rail */
+.rx-nav-pill {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(14, 16, 22, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  pointer-events: auto;
+  transition: background-color 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease;
+}
+
+.rx-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.rx-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: rgba(245, 245, 245, 0.78);
+  padding: 0.56rem 1.05rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.rx-nav-link:hover {
+  color: var(--rx-white);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.rx-nav-link.is-active {
+  color: #0d0f14;
+  background-color: var(--rx-yellow);
+}
+
+.rx-nav-link:focus-visible {
+  outline: 2px solid var(--rx-yellow);
+  outline-offset: 2px;
+}
+
+.rx-nav-actions {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  pointer-events: auto;
+}
+
+.rx-mobile-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(14, 16, 22, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  align-items: center;
+  justify-content: center;
+  color: var(--rx-white);
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.rx-mobile-toggle:hover {
+  border-color: var(--rx-yellow);
+  color: var(--rx-yellow);
+}
+
+.rx-mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 48;
+  background: rgba(5, 6, 8, 0.97);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.2rem;
+  padding: 5.5rem clamp(1.5rem, 6vw, 3rem) 2.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.rx-mobile-drawer.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.rx-mobile-drawer-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.rx-mobile-link {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: clamp(1.65rem, 7vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: rgba(245, 245, 245, 0.88);
+  border-bottom: 1px solid var(--rx-border);
+  padding: 0.9rem 0;
+  transition: color 0.25s ease, padding-left 0.25s ease;
+}
+
+.rx-mobile-link:hover,
+.rx-mobile-link.is-active {
+  color: var(--rx-yellow);
+  padding-left: 0.35rem;
+}
+
+.rx-mobile-idx {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 196, 0, 0.7);
+}
+
+.rx-mobile-cta {
+  align-self: flex-start;
+}
+
+/* --------------------------------------------------------------------------
+   HERO WRAPPER & PINNED STAGE
+   -------------------------------------------------------------------------- */
+.rx-hero-outer {
+  position: relative;
+  width: 100%;
+  background-color: var(--rx-bg);
+}
+
+.rx-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--rx-bg);
+}
+
+/* Signature curved dark-slate studio sweep matching reference image */
+.rx-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rx-backdrop-arc {
+  position: absolute;
+  bottom: -14vh;
+  left: -6vw;
+  width: 68vw;
+  height: 70vh;
+  border-radius: 52% 48% 0 0 / 74% 72% 0 0;
+  background: radial-gradient(
+    ellipse at 44% 38%,
+    rgba(24, 28, 38, 0.92) 0%,
+    rgba(17, 19, 25, 0.72) 52%,
+    rgba(5, 6, 8, 0) 100%
+  );
+  will-change: transform;
+}
+
+.rx-backdrop-arc--right {
+  left: auto;
+  right: -14vw;
+  bottom: -24vh;
+  width: 62vw;
+  height: 60vh;
+  border-radius: 60% 40% 0 0 / 70% 80% 0 0;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    rgba(21, 24, 33, 0.72) 0%,
+    rgba(5, 6, 8, 0) 76%
+  );
+}
+
+.rx-center-spotlight {
+  position: absolute;
+  left: 50%;
+  bottom: 8vh;
+  width: min(92vw, 1320px);
+  height: 44vh;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at 50% 72%,
+    rgba(255, 196, 0, 0.085) 0%,
+    rgba(30, 34, 46, 0.34) 38%,
+    rgba(5, 6, 8, 0) 74%
+  );
+  opacity: 0.55;
+  will-change: opacity, transform;
+}
+
+/* Subtle horizontal horizon floor line */
+.rx-horizon-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(64px, 11vh, 118px);
+  background: linear-gradient(
+    180deg,
+    rgba(17, 19, 25, 0) 0%,
+    rgba(17, 19, 25, 0.72) 48%,
+    #07080b 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.rx-horizon-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(54px, 9.5vh, 92px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 196, 0, 0) 0%,
+    rgba(245, 245, 245, 0.14) 24%,
+    rgba(245, 245, 245, 0.2) 50%,
+    rgba(245, 245, 245, 0.14) 76%,
+    rgba(255, 196, 0, 0) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Thin yellow motion accent gliding along the ground horizon */
+.rx-speed-accent {
+  position: absolute;
+  left: 0;
+  bottom: clamp(54px, 9.5vh, 92px);
+  width: 240px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 196, 0, 0) 0%,
+    rgba(255, 196, 0, 0.85) 55%,
+    rgba(255, 196, 0, 0) 100%
+  );
+  z-index: 3;
+  opacity: 0;
+  transform: translate3d(100vw, 0, 0);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   HEADLINE & COPY (Upper Portion)
+   -------------------------------------------------------------------------- */
+.rx-hero-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: clamp(94px, 13vh, 138px) clamp(1.25rem, 5vw, 4.5rem) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(220px, 0.48fr);
+  align-items: end;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  will-change: transform, opacity;
+}
+
+.rx-headline {
+  font-size: clamp(2.1rem, 4.85vw, 4.95rem);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -0.036em;
+  color: var(--rx-white);
+}
+
+.rx-headline-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.rx-headline-highlight {
+  color: var(--rx-yellow);
+  display: inline;
+}
+
+.rx-copy-block {
+  padding-bottom: 0.45rem;
+  justify-self: end;
+  max-width: 310px;
+}
+
+.rx-copy {
+  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.58;
+  color: var(--rx-muted);
+}
+
+/* --------------------------------------------------------------------------
+   BUS STAGE (Full-width scroll-driven lateral travel)
+   -------------------------------------------------------------------------- */
+.rx-bus-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(50px, 8.8vh, 88px);
+  z-index: 15;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+  /* Keeps the coach cleanly clipped laterally without triggering horizontal scroll */
+  overflow: visible;
+}
+
+.rx-bus-scroll-track {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: clamp(340px, 83vw, 1260px);
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.rx-bus-rig {
+  position: relative;
+  /* Occupies ~83% of viewport width on desktop when parked at center */
+  width: 100%;
+  aspect-ratio: 1270 / 433;
+  transform: translate3d(118vw, 0, 0);
+  will-change: transform;
+  transform-origin: center bottom;
+}
+
+/* Soft grounded elliptical floor shadow moving directly beneath the bus */
+.rx-bus-shadow {
+  position: absolute;
+  left: 5%;
+  right: 4%;
+  bottom: -4.2%;
+  height: 13%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(0, 0, 0, 0.94) 0%,
+    rgba(0, 0, 0, 0.66) 44%,
+    rgba(0, 0, 0, 0) 76%
+  );
+  z-index: 1;
+  filter: blur(5px);
+}
+
+/* Subtle warm headlight cone extending softly left ahead of the front nose */
+.rx-bus-headlight-cone {
+  position: absolute;
+  right: 95.2%;
+  bottom: 5%;
+  width: 36%;
+  height: 36%;
+  background: radial-gradient(
+    ellipse at 100% 50%,
+    rgba(255, 224, 130, 0.3) 0%,
+    rgba(255, 196, 0, 0.1) 40%,
+    rgba(255, 196, 0, 0) 76%
+  );
+  clip-path: polygon(100% 34%, 100% 64%, 0% 100%, 0% 4%);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.72;
+  will-change: opacity;
+}
+
+/* Main extracted RideX coach body */
+.rx-bus-body {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.4));
+}
+
+/* Physically-rotating machined rim overlays (aligned strictly to wheel centers) */
+.rx-wheel-anchor {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.rx-wheel-anchor--front {
+  left: 25.000%;
+  top: 83.487%;
+  width: 6.299%;
+  aspect-ratio: 1 / 1;
+}
+
+.rx-wheel-anchor--rear {
+  left: 75.669%;
+  top: 83.603%;
+  width: 5.984%;
+  aspect-ratio: 1 / 1;
+  /* Matches slight rear wheel perspective depth while keeping rotation circular */
+  transform: translate(-50%, -50%) scaleX(0.95);
+}
+
+.rx-wheel-spin {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  will-change: transform;
+  transform-origin: center center;
+}
+
+/* --------------------------------------------------------------------------
+   BOTTOM SCROLL INDICATOR & PHASE READOUT
+   -------------------------------------------------------------------------- */
+.rx-scroll-bar {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  padding: 0 clamp(1.25rem, 5vw, 4.5rem) clamp(1rem, 2.2vh, 1.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(165, 165, 165, 0.78);
+}
+
+.rx-scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.rx-scroll-mouse {
+  width: 18px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(245, 245, 245, 0.3);
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.rx-scroll-mouse::before {
+  content: '';
+  width: 2.5px;
+  height: 6px;
+  border-radius: 2px;
+  background-color: var(--rx-yellow);
+  margin-top: 5px;
+  animation: rxWheelDot 1.9s ease-in-out infinite;
+}
+
+@keyframes rxWheelDot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(8px);
+    opacity: 0.15;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+.rx-progress-track {
+  width: 120px;
+  height: 2px;
+  background-color: rgba(245, 245, 245, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.rx-progress-fill {
+  width: 100%;
+  height: 100%;
+  background-color: var(--rx-yellow);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   AUTHENTIC SMOKY TIRE FOG TRANSITION (Billows out from beneath both tires)
+   -------------------------------------------------------------------------- */
+.rx-smoke-stage {
+  position: absolute;
+  inset: 0;
+  /* Sits right in front of the lower tire contact zone & expands full screen */
+  z-index: 18;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 1;
+}
+
+.rx-smoke-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+}
+
+/* Soft misty neutral smoke veil completing full-screen handoff into next section */
+.rx-smoke-full-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 85%, rgba(206, 210, 218, 0.28) 0%, rgba(112, 118, 128, 0.22) 38%, rgba(17, 19, 25, 0) 76%),
+    linear-gradient(180deg, rgba(22, 25, 32, 0.72) 0%, rgba(36, 40, 48, 0.82) 52%, #111319 100%);
+  opacity: 0;
+  will-change: opacity;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   NEXT SECTION HANDOFF (Clean dark obsidian reveal with zero full-screen fog)
+   -------------------------------------------------------------------------- */
+.rx-next-section {
+  position: relative;
+  z-index: 25;
+  background-color: var(--rx-surface);
+  border-top: 1px solid var(--rx-border);
+  padding: clamp(5rem, 11vh, 8.5rem) clamp(1.25rem, 5vw, 4.5rem);
+}
+
+.rx-next-inner {
+  max-width: 1460px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: end;
+}
+
+.rx-next-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rx-yellow);
+  margin-bottom: 1.1rem;
+}
+
+.rx-next-eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  background-color: var(--rx-yellow);
+}
+
+.rx-next-title {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--rx-white);
+}
+
+.rx-next-copy {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--rx-muted);
+  margin-bottom: 1.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .rx-hero-content {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .rx-copy-block {
+    justify-self: start;
+    max-width: 48ch;
+  }
+
+  .rx-bus-scroll-track {
+    width: clamp(320px, 90vw, 900px);
+  }
+
+  .rx-next-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .rx-nav {
+    height: 70px;
+    grid-template-columns: 1fr auto;
+  }
+
+  .rx-nav-pill,
+  .rx-book-btn--desktop {
+    display: none;
+  }
+
+  .rx-mobile-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .rx-hero-content {
+    padding-top: 96px;
+  }
+
+  .rx-headline {
+    font-size: clamp(1.42rem, 6.2vw, 2.9rem);
+  }
+
+  .rx-copy {
+    font-size: 0.94rem;
+  }
+
+  .rx-bus-stage {
+    bottom: clamp(78px, 14vh, 130px);
+  }
+
+  .rx-bus-scroll-track {
+    width: 96vw;
+  }
+
+  .rx-backdrop-arc {
+    width: 115vw;
+    height: 52vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rx-bus-rig {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .rx-scroll-mouse::before {
+    animation: none;
+  }
+}

@@ -1,0 +1,230 @@
+/* ==========================================================================
+   RideX — "The Coach" Section (Retained Showcase Stage)
+   Clean white studio stage, yellow/charcoal ribbon, 3/4 coach & 3 highlights.
+   Transitions naturally into the white RideX Services Grid directly below.
+   ========================================================================== */
+
+.rx-coach-section {
+  position: relative;
+  z-index: 26;
+  width: 100%;
+  background: linear-gradient(180deg, #ffffff 0%, #f7f7f5 66%, #f4f4f2 100%);
+  color: #0d0f14;
+  border-top: 1px solid rgba(13, 15, 20, 0.06);
+  overflow: hidden;
+}
+
+.rx-coach-inner {
+  position: relative;
+  width: 100%;
+  max-width: 1460px;
+  min-height: 92vh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(5.2rem, 10vh, 6.8rem) clamp(1.25rem, 5vw, 4.5rem) clamp(3.2rem, 6.5vh, 4.8rem);
+}
+
+.rx-coach-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Minimal Header Bar (no numbering) */
+.rx-coach-topbar {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid rgba(13, 15, 20, 0.1);
+  padding-bottom: 0.85rem;
+}
+
+.rx-coach-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #0d0f14;
+}
+
+.rx-coach-eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 2.5px;
+  background-color: #ffc400;
+}
+
+.rx-coach-meta {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #555861;
+}
+
+/* Centered Vehicle Stage */
+.rx-coach-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 4.5vh, 3.5rem) 0;
+}
+
+.rx-coach-ribbon {
+  position: absolute;
+  left: -12vw;
+  right: -12vw;
+  bottom: 22%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.rx-coach-ribbon-band {
+  display: block;
+  width: 100%;
+  transform: skewX(-24deg);
+}
+
+.rx-coach-ribbon-band--yellow {
+  height: clamp(10px, 1.6vh, 16px);
+  background-color: #ffc400;
+}
+
+.rx-coach-ribbon-band--dark {
+  height: clamp(4px, 0.7vh, 7px);
+  background-color: #0d0f14;
+  opacity: 0.9;
+}
+
+.rx-coach-floor-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 13%;
+  width: min(74vw, 880px);
+  height: 36px;
+  margin-left: calc(min(74vw, 880px) / -2);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(13, 15, 20, 0.24) 0%,
+    rgba(13, 15, 20, 0) 72%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.rx-coach-hero-img {
+  position: relative;
+  z-index: 4;
+  width: min(78vw, 940px);
+  max-height: 50vh;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* Three Vertical-Ruled Passenger Highlights */
+.rx-coach-highlights {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-top: clamp(0.8rem, 2vh, 1.6rem);
+}
+
+.rx-coach-highlight {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 2px solid #0d0f14;
+  padding-left: clamp(0.95rem, 1.6vw, 1.45rem);
+  gap: 0.3rem;
+  will-change: transform, opacity;
+}
+
+.rx-coach-highlight-title {
+  font-size: clamp(2rem, 3.6vw, 3.45rem);
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: -0.036em;
+  color: #0d0f14;
+}
+
+.rx-coach-highlight-caption {
+  font-size: clamp(0.85rem, 1vw, 0.96rem);
+  font-weight: 500;
+  line-height: 1.42;
+  color: #464952;
+  max-width: 28ch;
+}
+
+/* Reduced Motion: Everything rests immediately visible at opacity 1 */
+.rx-coach-section.is-reduced .rx-coach-ribbon,
+.rx-coach-section.is-reduced .rx-coach-hero-img,
+.rx-coach-section.is-reduced .rx-coach-highlight {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 768px) {
+  .rx-coach-inner {
+    min-height: 0;
+    padding-top: 4.8rem;
+    padding-bottom: 3rem;
+    gap: 1.5rem;
+  }
+
+  .rx-coach-stage {
+    padding: 2rem 0 1.25rem;
+  }
+
+  .rx-coach-hero-img {
+    width: 94vw;
+    max-height: 36vh;
+  }
+
+  .rx-coach-ribbon {
+    bottom: 24%;
+  }
+
+  .rx-coach-highlights {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+    padding-top: 0.5rem;
+  }
+
+  .rx-coach-highlight-title {
+    font-size: 1.7rem;
+  }
+
+  .rx-coach-highlight-caption {
+    font-size: 0.85rem;
+    max-width: none;
+  }
+}

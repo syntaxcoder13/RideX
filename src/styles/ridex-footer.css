@@ -1,0 +1,191 @@
+/* ==========================================================================
+   RideX — Premium Architectural Footer (#050608 + #FFC400 Accents)
+   ========================================================================== */
+
+.rx-footer {
+  position: relative;
+  z-index: 26;
+  width: 100%;
+  background-color: #050608;
+  color: #f5f5f5;
+  border-top: 1px solid rgba(245, 245, 245, 0.08);
+  overflow: hidden;
+  padding: clamp(5rem, 10vh, 7.5rem) clamp(1.25rem, 5vw, 4.5rem) clamp(2rem, 4vh, 2.8rem);
+}
+
+.rx-footer-inner {
+  width: 100%;
+  max-width: 1460px;
+  margin: 0 auto;
+}
+
+/* Closing Editorial CTA Band */
+.rx-footer-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: clamp(3.5rem, 7vh, 5.2rem);
+  border-bottom: 1px solid rgba(245, 245, 245, 0.1);
+}
+
+.rx-footer-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffc400;
+  margin-bottom: 1.05rem;
+}
+
+.rx-footer-eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  background-color: #ffc400;
+}
+
+.rx-footer-title {
+  font-size: clamp(2.2rem, 4.6vw, 4.1rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.036em;
+  color: #f5f5f5;
+}
+
+.rx-footer-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.rx-footer-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: rgba(245, 245, 245, 0.72);
+  padding: 0.65rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 245, 245, 0.14);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.rx-footer-top-btn:hover {
+  color: #ffc400;
+  border-color: rgba(255, 196, 0, 0.48);
+}
+
+/* 4-Column Navigation Grid */
+.rx-footer-grid {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr 1fr 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding: clamp(3rem, 6vh, 4.5rem) 0 clamp(2rem, 4vh, 3rem);
+}
+
+.rx-footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.rx-footer-desc {
+  max-width: 34ch;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #a5a5a5;
+}
+
+.rx-footer-col h3 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffc400;
+  margin-bottom: 1.15rem;
+}
+
+.rx-footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.rx-footer-col a {
+  font-size: 0.92rem;
+  color: rgba(245, 245, 245, 0.76);
+  transition: color 0.25s ease, transform 0.25s ease;
+  display: inline-block;
+}
+
+.rx-footer-col a:hover {
+  color: #ffc400;
+  transform: translateX(3px);
+}
+
+/* Oversized Subtle Architectural Wordmark (consistent Plus Jakarta Sans) */
+.rx-footer-wordmark {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(0.02em, 0.04em, 0.05em);
+  font-family: var(--rx-font);
+  font-size: clamp(4.8rem, 20.5vw, 18rem);
+  font-weight: 800;
+  font-style: normal;
+  line-height: 0.88;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.055);
+  user-select: none;
+  text-align: center;
+  margin: 0.5rem 0 1.4rem;
+  padding-top: 0.24em;
+  pointer-events: none;
+}
+
+.rx-footer-letter {
+  display: inline-block;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.rx-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(245, 245, 245, 0.08);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(165, 165, 165, 0.72);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .rx-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .rx-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+  }
+
+  .rx-footer-cta-actions {
+    width: 100%;
+  }
+}
+

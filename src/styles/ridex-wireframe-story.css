@@ -1,0 +1,313 @@
+/* ==========================================================================
+   RideX — Terminal-Inspired Notched Split-Screen Wireframe Scroll Story
+   Pure white left editorial column + Angular notched dark wireframe MP4 panel
+   ========================================================================== */
+
+.rx-wf-section {
+  position: relative;
+  z-index: 26;
+  width: 100%;
+  background-color: #ffffff;
+  color: #0d0f14;
+  border-top: 1px solid rgba(13, 15, 20, 0.08);
+}
+
+.rx-wf-pin {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.rx-wf-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  align-items: stretch;
+}
+
+/* --------------------------------------------------------------------------
+   LEFT COLUMN: Editorial Progressive Word-by-Word Scroll Reveal
+   -------------------------------------------------------------------------- */
+.rx-wf-left {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: clamp(5.5rem, 11vh, 7.5rem) clamp(1.5rem, 4vw, 4rem) clamp(2.5rem, 5vh, 4rem) clamp(2.8rem, 5vw, 5.2rem);
+  background-color: #ffffff;
+}
+
+/* Minimal vertical step index rail echoing Terminal reference */
+.rx-wf-step-rail {
+  position: absolute;
+  left: clamp(0.85rem, 1.8vw, 1.6rem);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  font-family: var(--rx-font);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgba(13, 15, 20, 0.25);
+}
+
+.rx-wf-step-num {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.rx-wf-step-num.is-active {
+  color: #0d0f14;
+  font-weight: 700;
+}
+
+.rx-wf-step-num.is-active::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background-color: #ffc400;
+}
+
+.rx-wf-copy-inner {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.1rem, 2.2vh, 1.65rem);
+}
+
+.rx-wf-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #555861;
+}
+
+.rx-wf-eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 2.5px;
+  background-color: #ffc400;
+}
+
+.rx-wf-headline {
+  font-size: clamp(1.85rem, 3vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  color: #0d0f14;
+}
+
+.rx-wf-story {
+  font-size: clamp(1.25rem, 2.15vw, 2.02rem);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.024em;
+  color: #0d0f14;
+}
+
+.rx-wf-story-line {
+  display: inline;
+}
+
+.rx-wf-word {
+  transition: color 0.24s ease, opacity 0.24s ease;
+}
+
+.rx-wf-word.is-upcoming {
+  color: rgba(13, 15, 20, 0.15);
+}
+
+.rx-wf-word.is-active {
+  color: #0d0f14;
+}
+
+.rx-wf-bottom-meta {
+  margin-top: clamp(0.75rem, 2vh, 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 260px;
+}
+
+.rx-wf-progress-track {
+  width: 100%;
+  height: 2px;
+  background-color: rgba(13, 15, 20, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.rx-wf-progress-fill {
+  width: 100%;
+  height: 100%;
+  background-color: #ffc400;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.rx-wf-scroll-hint {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6b6f7a;
+}
+
+/* --------------------------------------------------------------------------
+   RIGHT PANEL: Signature Angular Notched Dark Wireframe Coach Video
+   -------------------------------------------------------------------------- */
+.rx-wf-right {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: clamp(0.75rem, 1.6vw, 1.15rem) clamp(0.75rem, 1.6vw, 1.15rem) clamp(0.75rem, 1.6vw, 1.15rem) 0;
+  display: flex;
+  align-items: stretch;
+  background-color: #ffffff;
+}
+
+/* Signature Terminal-style chamfered angular notch along the left vertical seam */
+.rx-wf-notch-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #040507;
+  overflow: hidden;
+  border-radius: 16px;
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 100%,
+    0% 100%,
+    0% 62%,
+    28px 57%,
+    28px 34%,
+    0% 29%
+  );
+  box-shadow: 0 24px 60px rgba(5, 6, 8, 0.22);
+}
+
+.rx-wf-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  background-color: #040507;
+}
+
+.rx-wf-video-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 5, 7, 0.36) 0%,
+    rgba(4, 5, 7, 0) 20%,
+    rgba(4, 5, 7, 0) 76%,
+    rgba(4, 5, 7, 0.68) 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   REDUCED MOTION FALLBACK (Full contrast text + controllable video, no pin)
+   -------------------------------------------------------------------------- */
+.rx-wf-section.is-reduced .rx-wf-pin {
+  height: auto;
+  min-height: 0;
+}
+
+.rx-wf-section.is-reduced .rx-wf-grid {
+  min-height: 82vh;
+}
+
+.rx-wf-section.is-reduced .rx-wf-right {
+  min-height: 540px;
+}
+
+.rx-wf-section.is-reduced .rx-wf-word.is-upcoming {
+  color: #0d0f14;
+}
+
+.rx-wf-section.is-reduced .rx-wf-bottom-meta {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .rx-wf-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 46vh 1fr;
+  }
+
+  .rx-wf-right {
+    order: -1;
+    padding: 4.5rem 0.75rem 0;
+  }
+
+  /* Subtle bottom notch adapted cleanly for vertical mobile stacking */
+  .rx-wf-notch-frame {
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      100% 100%,
+      64% 100%,
+      59% calc(100% - 14px),
+      41% calc(100% - 14px),
+      36% 100%,
+      0% 100%
+    );
+  }
+
+  .rx-wf-left {
+    padding: 1.4rem 1.25rem 1.75rem;
+    align-items: flex-start;
+  }
+
+  .rx-wf-step-rail {
+    display: none;
+  }
+
+  .rx-wf-headline {
+    font-size: 1.65rem;
+  }
+
+  .rx-wf-story {
+    font-size: 1.1rem;
+    line-height: 1.32;
+  }
+}
+
+@media (max-width: 480px) {
+  .rx-wf-grid {
+    grid-template-rows: 42vh 1fr;
+  }
+
+  .rx-wf-story {
+    font-size: 0.98rem;
+  }
+}

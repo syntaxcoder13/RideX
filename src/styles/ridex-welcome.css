@@ -1,0 +1,311 @@
+/* ==========================================================================
+   RideX — Pure-White Editorial Welcome Showcase (Emons-Inspired Layout)
+   ========================================================================== */
+
+/* Navbar light variant when over white sections (#welcome, #coach, #blueprint, #testimonials) */
+.rx-nav.is-light {
+  background: transparent;
+}
+
+.rx-nav.is-logo-light .rx-logo-ride {
+  fill: #0d0f14;
+}
+
+.rx-nav.is-light .rx-nav-pill {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(13, 15, 20, 0.09);
+  box-shadow: 0 10px 30px rgba(13, 15, 20, 0.07);
+}
+
+.rx-nav.is-light .rx-nav-link {
+  color: rgba(13, 15, 20, 0.72);
+}
+
+.rx-nav.is-light .rx-nav-link:hover {
+  color: #0d0f14;
+  background-color: rgba(13, 15, 20, 0.06);
+}
+
+.rx-nav.is-light .rx-nav-link.is-active {
+  color: #ffffff;
+  background-color: #0d0f14;
+}
+
+.rx-nav.is-light .rx-mobile-toggle {
+  color: #0d0f14;
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(13, 15, 20, 0.14);
+}
+
+/* Welcome Showcase Section — embedded cleanly inside pinned hero stage */
+.rx-welcome {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #0d0f14;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(5rem, 9vh, 6.8rem) clamp(1.5rem, 5.5vw, 5.2rem) clamp(2rem, 4.5vh, 3.5rem);
+}
+
+.rx-welcome--embedded {
+  position: absolute;
+  inset: 0;
+  height: 100vh;
+  z-index: 32;
+  /* NOTE: No CSS transform here so GSAP xPercent owns horizontal position cleanly (zero double-offset!) */
+  will-change: transform;
+  box-shadow: -28px 0 80px rgba(0, 0, 0, 0.32);
+}
+
+.rx-welcome-curves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.rx-welcome-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1460px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(1rem, 2.8vh, 2.5rem);
+  height: 100%;
+}
+
+/* Heroic 3/4 RideX Coach positioned upper-right like reference */
+.rx-welcome-coach-wrap {
+  width: 100%;
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 0;
+}
+
+.rx-welcome-coach {
+  width: min(74vw, 900px);
+  max-height: 52vh;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin-right: clamp(-2rem, -1vw, 0rem);
+  will-change: transform;
+}
+
+/* Bottom Editorial Split */
+.rx-welcome-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.72fr);
+  align-items: end;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-bottom: clamp(0.5rem, 2vh, 1.25rem);
+}
+
+.rx-welcome-heading {
+  font-size: clamp(2.4rem, 5.2vw, 4.9rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.036em;
+  color: #0d0f14;
+}
+
+.rx-welcome-line {
+  display: block;
+}
+
+.rx-welcome-brand {
+  font-weight: 700;
+  color: #0d0f14;
+}
+
+.rx-welcome-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+  max-width: 410px;
+  justify-self: end;
+}
+
+.rx-welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Dual-pill capsule button matching Emons reference (RideX yellow palette).
+   Hover smoothly swaps the circular arrow from AFTER the text to BEFORE the text! */
+.rx-swap-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 999px;
+  background-color: rgba(255, 196, 0, 0.36);
+  color: #0d0f14;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.32s ease, box-shadow 0.32s ease;
+}
+
+.rx-swap-btn:hover {
+  background-color: rgba(255, 196, 0, 0.48);
+  box-shadow: 0 10px 26px rgba(255, 196, 0, 0.22);
+}
+
+.rx-swap-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background-color: #ffc400;
+  color: #0d0f14;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+  white-space: nowrap;
+  transition: background-color 0.28s ease;
+}
+
+.rx-swap-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #ffc400;
+  color: #0d0f14;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition:
+    width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease,
+    background-color 0.28s ease;
+}
+
+/* Resting: arrow circle sits on the RIGHT */
+.rx-swap-circle--left {
+  width: 0;
+  margin-right: 0;
+  opacity: 0;
+  transform: translateX(-10px) scale(0.45);
+}
+
+.rx-swap-circle--right {
+  width: 38px;
+  margin-left: 4px;
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* Hover: right arrow tucks forward, left arrow expands BEFORE the text! */
+.rx-swap-btn:hover .rx-swap-circle--left,
+.rx-swap-btn:focus-visible .rx-swap-circle--left {
+  width: 38px;
+  margin-right: 4px;
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.rx-swap-btn:hover .rx-swap-circle--right,
+.rx-swap-btn:focus-visible .rx-swap-circle--right {
+  width: 0;
+  margin-left: 0;
+  opacity: 0;
+  transform: translateX(12px) scale(0.45);
+}
+
+.rx-swap-btn:hover .rx-swap-label,
+.rx-swap-btn:hover .rx-swap-circle {
+  background-color: #ffb800;
+}
+
+/* Slightly tighter navbar scale for the exact same dual-pill swap button */
+.rx-swap-btn--nav {
+  padding: 3.5px;
+  background-color: rgba(255, 196, 0, 0.3);
+}
+
+.rx-swap-btn--nav .rx-swap-label {
+  height: 34px;
+  padding: 0 16px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.rx-swap-btn--nav .rx-swap-circle {
+  height: 34px;
+}
+
+.rx-swap-btn--nav .rx-swap-circle--right {
+  width: 34px;
+}
+
+.rx-swap-btn--nav:hover .rx-swap-circle--left,
+.rx-swap-btn--nav:focus-visible .rx-swap-circle--left {
+  width: 34px;
+}
+
+.rx-nav.is-light .rx-swap-btn--nav {
+  background-color: rgba(255, 196, 0, 0.38);
+}
+
+.rx-welcome-copy {
+  font-size: clamp(0.86rem, 1vw, 0.96rem);
+  font-weight: 400;
+  line-height: 1.62;
+  color: #464952;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .rx-welcome-coach {
+    width: min(90vw, 720px);
+    margin-right: 0;
+  }
+
+  .rx-welcome-bottom {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .rx-welcome-right {
+    justify-self: start;
+    max-width: 52ch;
+  }
+}
+
+@media (max-width: 640px) {
+  .rx-welcome {
+    padding-top: 5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .rx-welcome-inner {
+    min-height: calc(100vh - 7.5rem);
+    gap: 1.5rem;
+  }
+
+  .rx-welcome-coach {
+    width: 100%;
+  }
+
+  .rx-welcome-heading {
+    font-size: clamp(2rem, 9.2vw, 2.8rem);
+  }
+}

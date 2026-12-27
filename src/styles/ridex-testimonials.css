@@ -1,0 +1,419 @@
+/* ==========================================================================
+   RideX — Editorial Scroll-Driven Testimonials Section (Minimal White Layout)
+   ========================================================================== */
+
+.rx-test-section {
+  position: relative;
+  z-index: 26;
+  width: 100%;
+  background-color: #ffffff;
+  color: #0d0f14;
+}
+
+/* Pinned viewport stage so scrolling glides smoothly through quotes 01 -> 03 */
+.rx-test-pin {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: clamp(5rem, 10vh, 7.5rem) clamp(1.25rem, 5vw, 4.5rem)
+    clamp(4.5rem, 9vh, 7rem);
+  overflow: hidden;
+}
+
+.rx-test-section.is-reduced .rx-test-pin {
+  min-height: auto;
+  padding: clamp(5rem, 10vh, 7.5rem) clamp(1.25rem, 5vw, 4.5rem)
+    clamp(5.5rem, 11vh, 8.5rem);
+}
+
+.rx-test-inner {
+  width: 100%;
+  max-width: 1460px;
+  margin: 0 auto;
+}
+
+/* Crisp top black rule with yellow scroll-driven progress line on top */
+.rx-test-topbar {
+  position: relative;
+  border-top: 1.5px solid rgba(13, 15, 20, 0.16);
+  padding-top: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(2.8rem, 6.5vh, 5.2rem);
+}
+
+.rx-test-topbar-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1.5px;
+  height: 2px;
+  background-color: #0d0f14;
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+.rx-test-topbar-progress::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ffc400;
+}
+
+.rx-test-eyebrow {
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0d0f14;
+}
+
+.rx-test-topbar-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.rx-test-scroll-hint {
+  font-family: var(--rx-font);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8f939c;
+}
+
+.rx-test-count {
+  font-family: var(--rx-font);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  color: #0d0f14;
+  font-weight: 700;
+}
+
+.rx-test-grid {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.42fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.rx-test-left {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.8rem, 4vh, 3.2rem);
+}
+
+.rx-test-lead {
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.018em;
+  color: #8f939c;
+}
+
+.rx-test-left-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+/* Scroll-synced 01 / 02 / 03 step bars */
+.rx-test-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  max-width: 240px;
+}
+
+.rx-test-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rx-test-step-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: rgba(13, 15, 20, 0.12);
+  overflow: hidden;
+}
+
+.rx-test-step-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: #ffc400;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: background-color 0.25s ease;
+}
+
+.rx-test-step.is-active .rx-test-step-fill {
+  background-color: #ffc400;
+}
+
+.rx-test-step-num {
+  font-family: var(--rx-font);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #9ba0a9;
+  transition: color 0.25s ease;
+}
+
+.rx-test-step.is-active .rx-test-step-num,
+.rx-test-step:hover .rx-test-step-num {
+  color: #0d0f14;
+  font-weight: 700;
+}
+
+.rx-test-step:focus-visible {
+  outline: 2px solid #0d0f14;
+  outline-offset: 4px;
+}
+
+.rx-test-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.rx-test-nav-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(13, 15, 20, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0d0f14;
+  background-color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.rx-test-nav-btn:hover {
+  background-color: #ffc400;
+  border-color: #ffc400;
+  transform: translateY(-1px);
+}
+
+.rx-test-nav-btn:focus-visible {
+  outline: 2px solid #0d0f14;
+  outline-offset: 2px;
+}
+
+/* Right quote block with parallax oversized faint closing quote mark */
+.rx-test-right {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1rem, 2.6vw, 2.2rem);
+  align-items: start;
+}
+
+.rx-test-quote-mark {
+  font-family: var(--rx-font);
+  font-size: clamp(5rem, 10vw, 8.8rem);
+  line-height: 0.68;
+  font-weight: 800;
+  color: #dcdee2;
+  user-select: none;
+  margin-top: 0.08em;
+  will-change: transform;
+}
+
+/* All 3 quote slides occupy the same grid cell -> zero height jump on scroll */
+.rx-test-deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  min-height: clamp(230px, 34vh, 340px);
+}
+
+.rx-test-slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.rx-test-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.rx-test-section.is-reduced .rx-test-slide {
+  transition: opacity 0.3s ease;
+}
+
+.rx-test-quote-mask {
+  overflow: visible;
+  will-change: transform, opacity;
+}
+
+.rx-test-meta {
+  will-change: transform, opacity;
+}
+
+.rx-test-quote {
+  font-size: clamp(1.65rem, 3.3vw, 3.05rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.032em;
+  color: #0d0f14;
+  max-width: 24ch;
+}
+
+.rx-test-source {
+  margin-top: 1.35rem;
+  font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+  font-weight: 500;
+  color: #8f939c;
+}
+
+.rx-test-rating-row {
+  margin-top: 1.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+/* Minimal RideX two-tone circular mark (yellow + obsidian) */
+.rx-test-badge {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border: 1px solid rgba(13, 15, 20, 0.08);
+  will-change: transform;
+}
+
+.rx-test-badge-top {
+  flex: 1;
+  background-color: #ffc400;
+}
+
+.rx-test-badge-bottom {
+  flex: 1;
+  background-color: #0d0f14;
+}
+
+.rx-test-badge::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background-color: #ffffff;
+}
+
+.rx-test-stars-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.rx-test-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.rx-test-badge-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0d0f14;
+  letter-spacing: -0.01em;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .rx-test-pin {
+    align-items: flex-start;
+    padding-top: clamp(5.5rem, 12vh, 7.5rem);
+  }
+
+  .rx-test-grid {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+  }
+
+  .rx-test-left {
+    gap: 1.4rem;
+  }
+
+  .rx-test-left-bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+  }
+
+  .rx-test-steps {
+    flex: 1;
+    max-width: 190px;
+  }
+
+  .rx-test-quote {
+    max-width: none;
+  }
+
+  .rx-test-deck {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 560px) {
+  .rx-test-scroll-hint {
+    display: none;
+  }
+
+  .rx-test-right {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .rx-test-quote-mark {
+    font-size: 4.5rem;
+    line-height: 0.6;
+  }
+
+  .rx-test-quote {
+    font-size: 1.42rem;
+  }
+
+  .rx-test-deck {
+    min-height: 270px;
+  }
+}
